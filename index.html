@@ -1,0 +1,247 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КОФЕОК — кофейня</title>
+<style>
+:root{--bg:#17120f;--panel:#241b16;--cream:#f6ead8;--muted:#c5b29d;--gold:#d8a45e;--line:#4a3528}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 80% 0%,#38251a,transparent 35%),var(--bg);color:var(--cream);font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:#17120fee;border-bottom:1px solid var(--line);z-index:5}
+nav{max-width:1100px;margin:auto;padding:16px 22px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px;color:var(--gold)}
+nav a{color:var(--cream);text-decoration:none;margin-left:14px}
+.wrap{max-width:1100px;margin:auto;padding:0 22px}
+.hero{min-height:480px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}
+h1{font-size:clamp(42px,7vw,76px);line-height:1;margin:15px 0}
+p{color:var(--muted);line-height:1.6}
+.btn{border:0;border-radius:30px;background:linear-gradient(135deg,#e5b875,#b96b35);color:#24150c;font-weight:bold;padding:14px 22px;cursor:pointer}
+.hero-art{height:320px;display:grid;place-items:center;perspective:900px;position:relative}
+.cup-scene{position:relative;width:230px;height:250px;animation:float 4s infinite ease-in-out}
+.cup{position:absolute;left:25px;top:65px;width:180px;height:140px;border-radius:12px 12px 55px 55px;background:linear-gradient(90deg,#d9c2a2,#fff0d6 45%,#b89570);box-shadow:0 25px 40px #0008}
+.cup:before{content:"";position:absolute;left:0;right:0;top:-12px;height:28px;border-radius:50%;background:radial-gradient(ellipse,#3b2114 0 58%,#ead6b8 61%)}
+.cup:after{content:"";position:absolute;right:-53px;top:25px;width:65px;height:72px;border:16px solid #d6bd9c;border-left:0;border-radius:0 45px 45px 0}
+.saucer{position:absolute;left:0;top:200px;width:230px;height:30px;border-radius:50%;background:linear-gradient(#f4e3c9,#9e7957)}
+.steam{position:absolute;top:0;left:95px;width:65px;height:65px;border-top:5px solid #ead8c2;border-radius:50%;filter:blur(3px);animation:steam 3s infinite}
+.bean{position:absolute;width:18px;height:28px;border-radius:50%;background:linear-gradient(120deg,#9b552c,#3a1c12);animation:spin 6s linear infinite}
+.b1{top:35px;left:10%}.b2{bottom:20px;right:8%}.b3{top:35px;right:8%}
+@keyframes float{50%{transform:translateY(-13px) rotateY(8deg)}}
+@keyframes steam{50%{transform:translateY(-18px);opacity:.15}}
+@keyframes spin{to{transform:rotate(360deg)}}
+section{padding:55px 0}
+.section-title{font-size:34px;margin:0 0 10px}
+.sub{margin-bottom:28px}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:linear-gradient(145deg,#2c211a,#1e1713);border:1px solid var(--line);border-radius:22px;padding:18px;transition:transform .2s}
+.card:hover{border-color:var(--gold)}
+.product-art{height:170px;border-radius:16px;background:radial-gradient(circle,#68432b,#2a1c14 70%);display:grid;place-items:center;font-size:75px}
+.card h3{margin:16px 0 7px}
+.card p{font-size:14px;min-height:42px}
+.price-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:16px}
+.price{font-size:20px;font-weight:bold;color:var(--gold)}
+.small-btn{border:1px solid var(--gold);background:transparent;color:var(--cream);border-radius:30px;padding:10px 15px;cursor:pointer}
+.small-btn:hover{background:var(--gold);color:#21150e}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.about-box,.checkout,.cart{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px}
+.cart-list{display:grid;gap:10px;margin:15px 0}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.qty{display:flex;align-items:center;gap:9px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1px solid var(--gold);background:transparent;color:white;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:bold;margin:18px 0;color:var(--gold)}
+.checkout-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:grid;gap:7px;margin:12px 0}
+.field label{font-size:13px;color:var(--muted)}
+input,textarea{width:100%;border-radius:12px;border:1px solid var(--line);background:#17120f;color:var(--cream);padding:13px;font:inherit}
+textarea{min-height:75px}
+.notice{color:var(--muted);font-size:13px;line-height:1.5;margin-top:12px}
+.status{margin-top:14px;font-weight:bold}
+.footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding:35px 0}.menu{grid-template-columns:1fr}.about,.checkout-grid{grid-template-columns:1fr}.section-title{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<div class="logo">КОФЕОК</div>
+<div><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#order">Заказ</a></div>
+</nav>
+</header>
+
+<main>
+<div class="wrap hero">
+<div>
+<div style="color:#d8a45e;letter-spacing:3px">КОФЕЙНЯ • СТАРЫЙ ОСКОЛ</div>
+<h1>Тепло в каждой чашке.</h1>
+<p>Свежий кофе, ароматный чай и десерты для приятных пауз каждый день.</p>
+<a class="btn" href="#menu" style="display:inline-block;text-decoration:none">Выбрать вкус</a>
+</div>
+<div class="hero-art">
+<div class="bean b1"></div><div class="bean b2"></div><div class="bean b3"></div>
+<div class="cup-scene"><div class="steam"></div><div class="saucer"></div><div class="cup"></div></div>
+</div>
+</div>
+
+<section id="menu">
+<div class="wrap">
+<h2 class="section-title">Наше меню</h2>
+<p class="sub">Выбери любимое — добавь в корзину.</p>
+<div class="menu">
+<article class="card">
+<div class="product-art">☕</div>
+<h3>Кофе</h3>
+<p>Насыщенный ароматный кофе — отличный спутник для бодрого дня.</p>
+<div class="price-row"><span class="price">300 ₽</span><button class="small-btn" onclick="add('coffee')">В корзину</button></div>
+</article>
+<article class="card">
+<div class="product-art">🍵</div>
+<h3>Чай</h3>
+<p>Мягкий согревающий чай для спокойного и уютного перерыва.</p>
+<div class="price-row"><span class="price">200 ₽</span><button class="small-btn" onclick="add('tea')">В корзину</button></div>
+</article>
+<article class="card">
+<div class="product-art">🍰</div>
+<h3>Кусок торта</h3>
+<p>Нежный десерт к напитку — маленькое удовольствие в течение дня.</p>
+<div class="price-row"><span class="price">400 ₽</span><button class="small-btn" onclick="add('cake')">В корзину</button></div>
+</article>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="wrap about">
+<div class="about-box">
+<div style="color:#d8a45e">КОФЕОК</div>
+<h2 class="section-title">Небольшая пауза — большое удовольствие</h2>
+<p>Заглядывай за любимым напитком и десертом. Мы рады каждому гостю!</p>
+</div>
+<div class="about-box">
+<h3>Контакты</h3>
+<p>📍 Старый Оскол, Звёздный, 2<br>📞 89803763647</p>
+<p>Выбери товары в меню и оформи доставку через форму ниже.</p>
+</div>
+</div>
+</section>
+
+<section id="order">
+<div class="wrap">
+<h2 class="section-title">Оформление заказа</h2>
+<p class="sub">Проверь корзину и укажи данные для доставки.</p>
+<div class="checkout-grid">
+<div class="cart">
+<h3>🛒 Корзина</h3>
+<div id="cartList" class="cart-list">Корзина пока пуста.</div>
+<div class="total"><span>Итого</span><span id="total">0 ₽</span></div>
+</div>
+<form class="checkout" id="orderForm">
+<h3>Доставка</h3>
+<div class="field"><label for="customer">Ваше имя</label><input id="customer" required placeholder="Как к вам обращаться?"></div>
+<div class="field"><label for="phone">Телефон</label><input id="phone" type="tel" required placeholder="+7 ..."></div>
+<div class="field"><label for="address">Адрес доставки</label><textarea id="address" required placeholder="Улица, дом, квартира"></textarea></div>
+<button class="btn" type="submit" style="width:100%">Отправить заказ</button>
+<div class="notice">После отправки заказ поступит в Telegram кофейни.</div>
+<div id="status" class="status"></div>
+</form>
+</div>
+</div>
+</section>
+</main>
+
+<footer class="footer">© КОФЕОК • Старый Оскол</footer>
+
+<script>
+const API_URL="https://kofeok-orders.onrender.com/order";
+const products={
+ coffee:{name:"Кофе",price:300},
+ tea:{name:"Чай",price:200},
+ cake:{name:"Кусок торта",price:400}
+};
+const cart={};
+
+function add(id){
+ cart[id]=(cart[id]||0)+1;
+ renderCart();
+ document.getElementById("order").scrollIntoView({behavior:"smooth"});
+}
+function change(id,delta){
+ cart[id]=(cart[id]||0)+delta;
+ if(cart[id]<=0)delete cart[id];
+ renderCart();
+}
+function renderCart(){
+ const entries=Object.entries(cart);
+ const list=document.getElementById("cartList");
+ if(!entries.length){
+  list.textContent="Корзина пока пуста.";
+ }else{
+  list.innerHTML=entries.map(([id,q])=>`
+   <div class="cart-item">
+    <div><strong>${products[id].name}</strong><br><span class="notice">${products[id].price} ₽ × ${q}</span></div>
+    <div class="qty">
+     <button type="button" onclick="change('${id}',-1)">−</button>
+     <b>${q}</b>
+     <button type="button" onclick="change('${id}',1)">+</button>
+    </div>
+   </div>`).join("");
+ }
+ const total=entries.reduce((sum,[id,q])=>sum+products[id].price*q,0);
+ document.getElementById("total").textContent=total+" ₽";
+}
+
+document.querySelectorAll(".card").forEach(card=>{
+ card.addEventListener("pointermove",e=>{
+  if(matchMedia("(hover:hover)").matches){
+   const r=card.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width-.5;
+   const y=(e.clientY-r.top)/r.height-.5;
+   card.style.transform=`perspective(700px) rotateY(${x*9}deg) rotateX(${-y*9}deg)`;
+  }
+ });
+ card.addEventListener("pointerleave",()=>card.style.transform="");
+});
+
+document.getElementById("orderForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ const status=document.getElementById("status");
+ const entries=Object.entries(cart);
+ if(!entries.length){status.textContent="Сначала добавьте товары в корзину.";return;}
+ const form=e.currentTarget;
+ const total=entries.reduce((sum,[id,q])=>sum+products[id].price*q,0);
+ const items=entries.map(([id,q])=>`${products[id].name} — ${q} шт. × ${products[id].price} ₽`).join("\n");
+ const payload={
+  name:form.customer.value.trim(),
+  phone:form.phone.value.trim(),
+  address:form.address.value.trim(),
+  items,
+  total
+ };
+ const button=form.querySelector('button[type="submit"]');
+ button.disabled=true;
+ button.textContent="Отправляем…";
+ status.textContent="";
+ try{
+  const response=await fetch(API_URL,{
+   method:"POST",
+   headers:{"Content-Type":"application/json"},
+   body:JSON.stringify(payload)
+  });
+  const data=await response.json().catch(()=>({}));
+  if(!response.ok||!data.success)throw new Error(data.error||"Ошибка сервера");
+  status.textContent="✓ Заказ отправлен! Мы скоро свяжемся с вами.";
+  status.style.color="#9ed6a3";
+  Object.keys(cart).forEach(k=>delete cart[k]);
+  renderCart();
+  form.reset();
+ }catch(error){
+  status.textContent="Не удалось отправить заказ: "+error.message+". Попробуйте ещё раз.";
+  status.style.color="#ffb28f";
+ }finally{
+  button.disabled=false;
+  button.textContent="Отправить заказ";
+ }
+});
+</script>
+</body>
+</html>
